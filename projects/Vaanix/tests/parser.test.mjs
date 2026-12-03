@@ -1,0 +1,18 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+const src=fs.readFileSync(new URL("../src/parser.js",import.meta.url),"utf8");
+const p=await import("data:text/javascript;base64,"+Buffer.from(src).toString("base64"));
+const roman="Aaj kendra khula tha, 24 bachche aaye, garam khana mila, 3 garbhvati mahilaon ko THR diya, Meena ka wajan 11.2 kilo.";
+const hindi="आज केंद्र खुला था, 24 बच्चे आए, गर्म खाना मिला, 3 गर्भवती महिलाओं को THR दिया, मीना का वजन 11.2 किलो।";
+test("both acceptance phrases parse count and decimal",()=>{for(const s of [roman,hindi]){const f=p.parseDailyEntry(s).fields;assert.equal(f.attendance,24);assert.equal(f.thrCount,3);assert.equal(f.growthEntries[0].weightKg,11.2);}});
+test("English and Hindi number words work through sixty",()=>{assert.equal(p.parseDailyEntry("thirty six children present").fields.attendance,36);assert.equal(p.parseDailyEntry("छत्तीस बच्चे आए").fields.attendance,36);});
+test("decimal correction parses",()=>{assert.equal(p.parseWeightCorrection("Nahi, Meena 11 point 8"),11.8);assert.equal(p.parseWeightCorrection("Meena 11.8"),11.8);});
+test("alternatives expose Meena Meenu ambiguity",()=>{const r=p.parseDailyEntry("Meena ka wajan 11.2",["Meenu ka wajan 11.2"]);assert.deepEqual(r.ambiguities[0].candidates.sort(),["Meena","Meenu"]);});
+test("unknown names are reported",()=>assert.equal(p.parseDailyEntry("Rohan ka wajan 12 kilo").warnings[0].type,"unknown-name"));
+test("attendance above forty warns",()=>assert.equal(p.parseDailyEntry("45 children present").warnings[0].field,"attendance"));
+test("weight increase and decrease warn",()=>{assert.equal(p.parseDailyEntry("Meena ka wajan 12.6").warnings[0].field,"weightKg");assert.equal(p.parseDailyEntry("Meena ka wajan 10.4").warnings[0].field,"weightKg");});
+test("height outside range warns",()=>assert.equal(p.parseDailyEntry("Meena ka wajan 11.2 lambai 135 cm").warnings[0].field,"heightCm"));
+test("empty speech reports the five daily fields missing without child growth",()=>assert.equal(p.parseDailyEntry("").missing.length,5));
+test("understands a natural conversational summary without exact field wording",()=>{const f=p.parseDailyEntry("The Anganwadi was open all day. 24 kids attended, lunch was served, three women received ration packets, and we practiced handwashing.").fields;assert.deepEqual([f.centreOpen,f.attendance,f.mealServed,f.thrCount,f.activity],[true,24,true,3,"Personal hygiene session"]);});
+test("correction outside allowed range is rejected",()=>assert.equal(p.parseWeightCorrection("Meena 501 kilo"),null));

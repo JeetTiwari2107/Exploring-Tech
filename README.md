@@ -9,6 +9,7 @@ A structured open-source workspace housing **LocalGit Studio** and upcoming tech
 | Project | Location | Description |
 | :--- | :--- | :--- |
 | **LocalGit Studio** | [`/`](./) *(below)* | Local-first Git workspace for working with real repositories alongside VS Code, with optional personal S3 backups |
+| **Vaanix** | [`./projects/Vaanix/`](./projects/Vaanix/README.md) | Voice-first daily-entry demo with multilingual interface, editable extracted fields, local sample mode, and optional Supabase storage |
 | **New Explorations** | [`./projects/`](./projects/README.md) | Structured directory for upcoming open-source projects, AI/data tools, and utilities |
 
 ### Related Open-Source Contributions & Forks
@@ -83,10 +84,12 @@ npm audit --prefix frontend
 - `frontend/` — React interface and Vite configuration.
 - `scripts/` — local development launcher.
 - `docs/architecture.md` — runtime and data-flow overview.
+- `projects/Vaanix/` — a separate voice-first fieldwork demo with its own run instructions and MIT license. Start it from that folder; it does not change LocalGit Studio's runtime.
+- `projects/README.md` — index of standalone projects in this repository.
 - `.github/workflows/` — CI, CodeQL, and secret scanning.
 
 ## License and use
 
-The source is public so people can study it and try it for permitted noncommercial purposes. It is licensed under **PolyForm Strict 1.0.0**, with Jeet Tiwari as licensor. The license does not grant permission to distribute the software or make changes or new works based on it. Public visibility does not remove those limits, and the license does not make the source technically secret. Read the full terms in [LICENSE](LICENSE) or the website copy [LICENSE.txt](LICENSE.txt). Third-party dependencies keep their own licenses.
+The LocalGit Studio application and website are licensed under **PolyForm Strict 1.0.0**, with Jeet Tiwari as licensor. That license does not grant permission to distribute LocalGit Studio or make changes or new works based on it. **The separate `projects/Vaanix/` directory is excluded from the root license and is licensed under MIT; see `projects/Vaanix/LICENSE`.** Third-party dependencies keep their own licenses. Read the LocalGit Studio terms in [LICENSE](LICENSE) or the website copy [LICENSE.txt](LICENSE.txt).
 
 The project page is available at [jeettiwari2107.github.io/Exploring-Tech](https://jeettiwari2107.github.io/Exploring-Tech/). It is a static information page; clone this repository and follow the steps above to run the app locally.

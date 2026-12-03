@@ -7,6 +7,7 @@ This directory houses open-source projects, experiments, and technical explorati
 | Project | Location | Focus | Status |
 | :--- | :--- | :--- | :--- |
 | **LocalGit Studio** | [`/`](../) | Local-first Git workspace alongside VS Code with optional S3 backup | Active |
+| **Vaanix** | [`Vaanix/`](Vaanix/README.md) | Voice-first daily-entry demo for community workers in India | Active |
 | *Upcoming Projects* | [`./<project-name>/`](./) | New open-source tools, AI/data experiments, and utilities | Planned |
 
 ## Standard Project Structure

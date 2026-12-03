@@ -1,0 +1,7 @@
+# Install the matching CUDA 12.8 PyTorch wheels separately; see README.md.
+transformers==4.57.3
+datasets==4.4.1
+accelerate==1.11.0
+peft==0.18.0
+jiwer==4.0.0
+soundfile==0.13.1

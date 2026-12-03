@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f5ef">
+    <meta name="description" content="An Asia-oriented voice-first fieldwork companion vision, demonstrated through an India-only Anganwadi demo.">
+    <title>Vaanix — Fieldwork companion · India demo</title>
+    <link rel="icon" type="image/svg+xml" href="./vaanix-mark.svg">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Vaanix home"><span class="brand-mark" aria-hidden="true"><img src="./vaanix-mark.svg" alt=""></span><span>Vaanix</span></a>
+      <div class="topbar-right">
+          <span class="demo-pill"><span class="dot" aria-hidden="true"></span><span data-i18n="demoPill">MOCK / DEMO · FICTIONAL DATA</span></span>
+          <button id="networkButton" class="network-pill" type="button" aria-pressed="false"><span class="network-dot" aria-hidden="true"></span><span id="networkLabel" data-i18n="online">Online demo</span></button>
+      </div>
+    </header>
+
+    <main id="home" class="shell">
+      <section class="intro">
+        <div>
+          <p class="eyebrow"><span data-i18n="intro">ASIA VISION · INDIA DEMO</span> <span aria-hidden="true">/</span> <span id="todayLabel"></span></p>
+          <h1 data-i18n="title">Good morning, didi ✳</h1>
+          <p class="subtitle" data-i18n="subtitle">Tell Vaanix how the day went. Review every field before saving.</p>
+        </div>
+        <div class="language-select-wrap">
+          <label for="languageSelect" data-i18n="speak">SPEAKING LANGUAGE</label>
+          <select id="languageSelect"><option value="auto" data-i18n="autoLanguage">Auto · device language</option><option value="hi-IN">हिन्दी · Hindi</option><option value="en-IN">English · India</option><option value="bn-IN">বাংলা · Bengali</option><option value="ta-IN">தமிழ் · Tamil</option><option value="te-IN">తెలుగు · Telugu</option></select>
+        </div>
+      </section>
+
+      <section class="work-card" aria-labelledby="voice-title">
+        <div class="work-heading"><div><p class="eyebrow" data-i18n="entry">TODAY’S ENTRY</p><h2 id="voice-title" data-i18n="voiceTitle">Your voice is the shortcut.</h2></div><span class="step-tag"><span class="step-number">01</span><span data-i18n="stepSpeak">Speak</span></span></div>
+        <div class="voice-panel">
+          <button id="micButton" class="mic-button" type="button" aria-label="Start speaking">
+            <svg class="mic-icon" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="12" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 11.5a5.5 5.5 0 0 0 11 0M12 17v4m-3 0h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span id="micCaption" data-i18n="mic">Tap to speak</span>
+          </button>
+          <div class="voice-copy">
+            <div id="statusTitle" class="voice-status" role="status" aria-live="polite" data-i18n="ready">Ready when you are</div>
+            <p id="statusMessage" aria-live="polite" data-i18n="readyMessage">Use the sample sentence or type a fictional summary to begin.</p>
+            <div id="listeningBars" class="listening-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <p class="privacy-note" data-i18n="privacy"><span aria-hidden="true">ⓘ</span>Audio stays on this device. First use downloads a speech model once; later uses are cached. Noise reduction is enabled when supported.</p>
+        <button id="sampleButton" class="secondary-button sample-button" type="button" data-i18n="sample">Use sample sentence · demo shortcut</button>
+        <details id="manualFallback" class="text-fallback">
+          <summary data-i18n="fallback">Use the typed form if speech is unavailable</summary>
+          <div class="fallback-content">
+            <label for="typedInput" data-i18n="type">Type what you would say</label>
+            <textarea id="typedInput" rows="3" placeholder="Aaj kendra khula tha, 24 bachche aaye…"></textarea>
+            <div class="fallback-actions"><button id="reviewTypedButton" class="secondary-button" type="button" data-i18n="reviewTyped">Review typed entry</button></div>
+          </div>
+        </details>
+      </section>
+
+      <section class="lower-grid">
+        <section class="record-card" aria-labelledby="record-title">
+          <div class="section-heading"><div><p class="eyebrow">VOICE → REVIEW</p><h2 id="record-title" data-i18n="record">Today’s record</h2></div><span id="recordState" class="record-state">Not started</span></div>
+          <div id="statusTiles" class="status-tiles" aria-label="Field completion"></div>
+          <div id="transcriptBox" class="transcript-box hidden"><span class="transcript-label" data-i18n="heard">WHAT I HEARD</span><p id="transcriptText"></p><section id="translationBox" class="translation-box hidden" aria-live="polite"><span class="transcript-label">ENGLISH SUMMARY OF CAPTURED FIELDS · REVIEW IT</span><p id="translationText"></p></section></div>
+          <p id="readBackText" class="readback" aria-live="polite"></p>
+          <div id="warningsList" class="warnings-list" aria-live="polite"></div>
+          <div id="fieldsGrid" class="fields-grid"><div class="empty-state"><span class="empty-icon" aria-hidden="true">✦</span><p data-i18n="emptyState">Your daily summary will appear here for review.</p></div></div>
+          <div id="actionsRow" class="actions-row hidden"><button id="correctButton" class="text-button" type="button" data-i18n="correct">I want to correct something</button><button id="confirmButton" class="primary-button" type="button" data-i18n="confirm">Confirm and save</button></div>
+          <div id="savedMessage" class="saved-message hidden" role="status" aria-live="polite"></div>
+        </section>
+        <aside class="side-card">
+          <div class="side-icon" aria-hidden="true">✺</div><p class="eyebrow" data-i18n="reminder">A SMALL REMINDER</p>
+          <h2 data-i18n="reminderTitle">You know the day. Vaanix helps with the fields.</h2>
+          <p data-i18n="reminderBody">Check every number and name before confirming. This demo never sends records to Poshan Tracker.</p>
+          <div class="side-divider"></div>
+          <div class="queue-row"><span class="queue-icon" aria-hidden="true">↥</span><span><strong id="queueTitle" data-i18n="queueTitle">No entries waiting</strong><small id="queueDescription" data-i18n="queueDescription">Mock queue is clear</small></span></div>
+          <button id="resetButton" class="reset-button" type="button" data-i18n="fresh">Start a fresh demo</button>
+          <details class="account-panel">
+            <summary data-i18n="backend">Optional secure cloud account</summary>
+            <p data-i18n="backendInfo">For this demo, cloud saves contain fictional entries only.</p>
+            <form id="accountForm">
+              <label for="accountEmail" data-i18n="email">Email</label><input id="accountEmail" type="email" autocomplete="email" required maxlength="254">
+              <label for="accountPassword" data-i18n="password">Password</label><input id="accountPassword" type="password" autocomplete="current-password" required minlength="8" maxlength="72">
+              <div class="account-actions"><button class="secondary-button" id="signInButton" type="button" data-i18n="signIn">Sign in</button><button class="secondary-button" id="signUpButton" type="button" data-i18n="signUp">Create account</button><button class="text-button hidden" id="signOutButton" type="button" data-i18n="signOut">Sign out</button></div>
+            </form>
+            <p id="cloudStatus" class="cloud-status" role="status" aria-live="polite">Cloud storage is not configured.</p>
+          </details>
+        </aside>
+      </section>
+      <footer><span data-i18n="footerLeft">Fictional prototype · local mock records only</span><span data-i18n="footerRight">No government integration</span></footer>
+    </main>
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
